@@ -71,17 +71,6 @@ local function logics()
     end
 
     -- Original logic for situational casting
-    local current_time = get_time_since_inject()
-    local last_cast = my_utility.get_last_cast_time("rally")
-
-    -- Don't cast if we cast it less than 6 seconds ago (Duration is 8s)
-    if current_time < last_cast + 6.0 then
-        if menu_elements.debug_mode:get() then
-            my_utility.debug_print("[RALLY DEBUG] Too soon since last cast")
-        end
-        return false
-    end
-
     local cast_ok, delay = my_utility.try_cast_spell("rally", spell_data.rally.spell_id, menu_boolean,
         next_time_allowed_cast,
         function() return cast_spell.self(spell_data.rally.spell_id, spell_data.rally.cast_delay) end,
